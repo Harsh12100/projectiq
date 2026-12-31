@@ -96,7 +96,7 @@ docker compose up --build
 
 ## 🔒 Security
 
-- Sandboxed execution (CPU/memory/timeout/network limits) — never run untrusted code on main server
+- Evaluation scripts run in a subprocess with a timeout (not a full sandbox)
 - Safe ZIP extraction (path traversal protection, size limits)
 - Secret/credential detection (regex for API keys, tokens)
 - GitHub token encryption (Fernet)
