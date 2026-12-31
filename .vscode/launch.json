@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ProjectIQ: Backend (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "ENVIRONMENT": "development"
+      },
+      "console": "integratedTerminal",
+      "jinja": false
+    },
+    {
+      "name": "ProjectIQ: Frontend (Next.js dev)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/frontend"
+    },
+    {
+      "name": "ProjectIQ: Backend tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests/", "-q"],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "ProjectIQ: Full stack (backend + frontend)",
+      "configurations": ["ProjectIQ: Backend (FastAPI)", "ProjectIQ: Frontend (Next.js dev)"]
+    }
+  ]
+}

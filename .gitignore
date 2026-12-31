@@ -1,0 +1,43 @@
+# ===== ProjectIQ .gitignore =====
+
+# --- secrets (NEVER commit) ---
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env*.local
+*.pem
+*.key
+
+# --- dependencies ---
+frontend/node_modules/
+backend/.venv/
+.venv/
+
+# --- build outputs ---
+frontend/.next/
+frontend/out/
+dist/
+build/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- runtime data (analyses, uploads) ---
+.data/
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# --- VS Code (workspace settings rakh sakte ho, personal state nahi) ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
